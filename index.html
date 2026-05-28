@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Tower of Hanoi | Kids Learning Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <!-- 游戏头部：标题 + 控制区 -->
+    <header class="game-header">
+      <h1>🏯 3D 汉诺塔游戏</h1>
+      <div class="controls">
+        <div class="disk-control">
+          <label for="diskCount">磁盘数量 (3-8):</label>
+          <input type="number" id="diskCount" min="3" max="8" value="5">
+          <input type="range" id="diskSlider" min="3" max="8" value="5">
+        </div>
+        <div class="game-stats">
+          <span class="moves-counter">移动次数: <span id="moves">0</span></span>
+        </div>
+        <div class="action-buttons">
+          <button id="resetBtn">🔄 重置</button>
+          <button id="autoSolveBtn">🤖 自动求解</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 提示区域：警告/胜利 -->
+    <div class="feedback">
+      <div id="warning" class="warning hidden">⚠️ 无效操作！不能把大磁盘放在小磁盘上</div>
+      <div id="victory" class="victory hidden">🎉 恭喜！你成功完成了汉诺塔挑战！</div>
+    </div>
+
+    <!-- 3D 游戏棋盘 -->
+    <div class="game-board">
+      <div class="peg-container" data-peg-index="0">
+        <div class="peg"></div>
+        <div class="peg-base"></div>
+        <div class="peg-label">柱子 A</div>
+        <div class="disk-stack"></div>
+      </div>
+      <div class="peg-container" data-peg-index="1">
+        <div class="peg"></div>
+        <div class="peg-base"></div>
+        <div class="peg-label">柱子 B</div>
+        <div class="disk-stack"></div>
+      </div>
+      <div class="peg-container" data-peg-index="2">
+        <div class="peg"></div>
+        <div class="peg-base"></div>
+        <div class="peg-label">柱子 C</div>
+        <div class="disk-stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

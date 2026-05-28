@@ -1,0 +1,220 @@
+/* 全局重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: linear-gradient(145deg, #e0eafc 0%, #cfdef3 100%);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* 游戏容器 */
+.game-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 2rem;
+  padding: 2rem;
+  box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* 头部标题 + 控制区 */
+.game-header h1 {
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1.5rem;
+  border-left: 6px solid #f39c12;
+  padding-left: 1rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.disk-control {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.disk-control input {
+  padding: 0.5rem;
+  border: 2px solid #dce7f0;
+  border-radius: 0.5rem;
+  width: 80px;
+}
+
+.disk-control input[type="range"] {
+  width: 120px;
+}
+
+.moves-counter {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c5282;
+}
+
+.action-buttons button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 0.8rem;
+  background: #1e3c72;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-buttons button:hover {
+  background: #2b5288;
+  transform: translateY(-2px);
+}
+
+.action-buttons button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 提示区域 */
+.feedback {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.warning {
+  background: #fff3e0;
+  color: #e67e22;
+  padding: 1rem;
+  border-radius: 1rem;
+  border-left: 6px solid #f39c12;
+  animation: shakeWarning 0.5s ease;
+}
+
+.victory {
+  background: #f0fdf4;
+  color: #16a34a;
+  padding: 1rem;
+  border-radius: 1rem;
+  border-left: 6px solid #22c55e;
+  animation: glowWin 1.5s infinite alternate;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 3D 游戏棋盘核心样式 */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  perspective: 1000px; /* 3D 透视效果 */
+}
+
+.peg-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d; /* 开启 3D 变换 */
+  cursor: pointer;
+}
+
+.peg {
+  width: 12px;
+  height: 300px;
+  background: linear-gradient(90deg, #8b5a2b, #a06a3b, #8b5a2b);
+  border-radius: 6px 6px 0 0;
+  position: relative;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  transform: translateZ(5px); /* 3D 层叠 */
+}
+
+.peg-base {
+  width: 180px;
+  height: 20px;
+  background: linear-gradient(90deg, #6f4e37, #8b5a2b);
+  border-radius: 10px;
+  margin-top: -5px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  transform: translateZ(-5px); /* 3D 底座下沉 */
+}
+
+.peg-label {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #2c5282;
+}
+
+.disk-stack {
+  position: relative;
+  height: 300px;
+  width: 200px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* 磁盘样式：按大小区分宽度和颜色 */
+.disk {
+  height: 30px;
+  border-radius: 15px;
+  margin: 2px 0;
+  transform-style: preserve-3d;
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  transition: transform 0.3s ease;
+  cursor: grab;
+}
+
+.disk:hover {
+  transform: translateZ(10px); /* 鼠标悬浮时磁盘上浮（3D 效果） */
+}
+
+.disk.selected {
+  transform: translateZ(20px) scale(1.05); /* 选中的磁盘高亮 */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* 动画定义 */
+@keyframes shakeWarning {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes glowWin {
+  from { box-shadow: 0 0 10px #22c55e; }
+  to { box-shadow: 0 0 20px #4ade80; }
+}
+
+@keyframes diskFloat {
+  0%, 100% { transform: translateZ(10px); }
+  50% { transform: translateZ(20px); }
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .game-header h1 {
+    font-size: 1.8rem;
+  }
+  .peg {
+    height: 250px;
+  }
+  .disk-stack {
+    height: 250px;
+  }
+}
